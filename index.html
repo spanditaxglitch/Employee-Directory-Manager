@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ========== LOGIN ========== -->
+<section id="login">
+  <div class="login-art">
+    <div>
+      <h1>Employee Directory</h1>
+      <p>Add people, update their details and keep your records in one place.</p>
+    </div>
+    <div class="ids" aria-hidden="true">101<br>102<br>103</div>
+  </div>
+  <div class="login-form">
+    <form class="login-card" id="loginForm" novalidate>
+      <h2>Log in or sign up</h2>
+      <p class="sub">Pick any username and password. A new username is created on the spot; an existing one needs its original password.</p>
+      <div class="error" id="loginErr" role="alert" hidden></div>
+      <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" autofocus></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password"></div>
+      <button class="btn primary" id="loginBtn" type="submit">Continue</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== APP ========== -->
+<section id="app" hidden>
+  <header class="top">
+    <h1>Employee Directory</h1>
+    <div class="who"><span>Signed in as <strong id="whoName"></strong></span><button class="btn small" id="logoutBtn">Log out</button></div>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="stat"><div class="k">Employees</div><div class="v" id="sCount">0</div></div>
+      <div class="stat"><div class="k">Total annual payroll</div><div class="v" id="sPay">₹0</div></div>
+      <div class="stat"><div class="k">Average salary</div><div class="v" id="sAvg">₹0</div></div>
+    </div>
+
+    <div class="toolbar">
+      <input class="grow" id="q" type="search" placeholder="Search by ID, name or department" aria-label="Search employees">
+      <select id="deptFilter" aria-label="Filter by department"><option value="">All departments</option></select>
+      <button class="btn primary" id="addBtn">Add employee</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th data-k="emp_id">ID <span class="arrow"></span></th>
+          <th data-k="name">Name <span class="arrow"></span></th>
+          <th data-k="department">Department <span class="arrow"></span></th>
+          <th data-k="salary" class="num">Salary <span class="arrow"></span></th>
+          <th data-k="joining_date">Joined <span class="arrow"></span></th>
+          <th class="num">Actions</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+    <div class="count" id="count"></div>
+  </main>
+</section>
+
+<!-- add / edit dialog -->
+<dialog id="empDlg">
+  <form id="empForm" novalidate>
+    <h3 id="dlgTitle">Add employee</h3>
+    <div class="error" id="formErr" role="alert" hidden></div>
+    <div class="field"><label for="fId">Employee ID</label><input id="fId" type="number" min="1" step="1" placeholder="e.g. 103"></div>
+    <div class="field"><label for="fName">Full name</label><input id="fName" placeholder="e.g. Ananya Rao"></div>
+    <div class="field"><label for="fDept">Department</label><input id="fDept" list="deptList" placeholder="e.g. Finance"><datalist id="deptList"></datalist></div>
+    <div class="field"><label for="fSalary">Annual salary (₹)</label><input id="fSalary" type="number" min="0" step="0.01" placeholder="e.g. 58000"></div>
+    <div class="field"><label for="fDate">Joining date</label><input id="fDate" type="date" min="1950-01-01" max="2100-12-31">
+      <div class="hint" id="dateHint" hidden>Joining date is locked and can't be changed.</div></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save employee</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- delete dialog -->
+<dialog id="delDlg">
+  <form method="dialog" id="delForm">
+    <h3>Delete employee</h3>
+    <p id="delText"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="delCancel">Keep employee</button>
+      <button type="submit" class="btn danger" id="delOk">Delete employee</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/script.js" defer></script>
+</body>
+</html>
